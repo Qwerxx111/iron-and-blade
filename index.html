@@ -1,23 +1,23 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!DOCTYPE html><html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IRON & BLADE | Мужская парикмахерская</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #111; color: #fff; line-height: 1.6; scroll-behavior: smooth; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #111; color: #fff; line-height: 1.6; }
         
         header { display: flex; justify-content: space-between; align-items: center; padding: 2rem 5%; border-bottom: 1px solid #222; background: #111; position: sticky; top: 0; z-index: 100; }
         .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
-        nav a { color: #888; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; text-transform: uppercase; transition: color 0.3s; }
+        nav a { color: #888; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; text-transform: uppercase; transition: color 0.3s; cursor: pointer; }
         nav a:hover { color: #fff; }
 
         section { padding: 5rem 5%; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid #222; }
         
         .hero { height: 90vh; text-align: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('barbershop.jpg') center/cover; }
         .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 4px; }
-        .btn { display: inline-block; background: #e65100; color: #fff; padding: 1rem 2rem; text-decoration: none; font-weight: bold; text-transform: uppercase; margin-top: 2rem; border-radius: 2px; transition: background 0.3s; }
+        
+        .btn { display: inline-block; background: #e65100; color: #fff; padding: 1rem 2rem; text-decoration: none; font-weight: bold; text-transform: uppercase; margin-top: 2rem; border-radius: 2px; transition: background 0.3s; border: none; cursor: pointer; font-family: inherit; font-size: 1rem; }
         .btn:hover { background: #ff5722; }
 
         h2 { font-size: 2rem; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 2px; color: #fff; }
@@ -27,23 +27,28 @@
 
         footer { padding: 3rem 5%; text-align: center; color: #666; font-size: 0.9rem; }
     </style>
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
 </head>
 <body>
 
 <header>
     <div class="logo">IRON & BLADE</div>
     <nav>
-        <a href="#services">Услуги</a>
-        <a href="#about">О нас</a>
-        <a href="#booking">Записаться</a>
-        <a href="#contacts">Контакты</a>
+        <a onclick="scrollToSection('services')">Услуги</a>
+        <a onclick="scrollToSection('about')">О нас</a>
+        <a onclick="scrollToSection('booking')">Записаться</a>
+        <a onclick="scrollToSection('contacts')">Контакты</a>
     </nav>
 </header>
 
 <section class="hero">
     <h1>Классический стиль</h1>
     <p>Стрижка, бритье, атмосфера</p>
-    <a href="#booking" class="btn">Записаться</a>
+    <button class="btn" onclick="scrollToSection('booking')">Записаться</button>
 </section>
 
 <section id="services">
@@ -74,19 +79,5 @@
 <section id="booking">
     <h2>Онлайн-запись</h2>
     <p>Выбери удобное время и мастера</p>
-    <a href="#" class="btn" style="align-self: flex-start;">Открыть календарь записи</a>
+    <a href="#" class="btn" style="align-self: flex-start; text-align: center;">Открыть календарь записи</a>
 </section>
-
-<section id="contacts">
-    <h2>Контакты</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>Адрес</h3>
-            <p>г. Екатеринбург, ул. Ленина, 45</p>
-        </div>
-        <div class="card">
-            <h3>Время работы</h3>
-            <p>Ежедневно с 10:00 до 21:00</p>
-        </div>
-        <div class="card">
-            <h3>Телефон</h3>
