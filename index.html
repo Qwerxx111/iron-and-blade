@@ -6,42 +6,87 @@
     <title>IRON & BLADE | Мужская парикмахерская</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #111; color: #fff; line-height: 1.6; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 2rem 5%; border-bottom: 1px solid #222; }
-        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
-        nav a { color: #888; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; text-transform: uppercase; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #111; color: #fff; line-height: 1.6; scroll-behavior: smooth; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; padding: 2rem 5%; border-bottom: 1px solid #222; background: #111; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+        nav a { color: #888; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; text-transform: uppercase; transition: color 0.3s; }
         nav a:hover { color: #fff; }
-        .hero { height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(' barbershop.jpg') center/cover; }
+
+        section { padding: 5rem 5%; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid #222; }
+        
+        .hero { height: 90vh; text-align: center; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('barbershop.jpg') center/cover; }
         .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 4px; }
-        .btn { background: #e65100; color: #fff; padding: 1rem 2rem; text-decoration: none; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        .btn { display: inline-block; background: #e65100; color: #fff; padding: 1rem 2rem; text-decoration: none; font-weight: bold; text-transform: uppercase; margin-top: 2rem; border-radius: 2px; transition: background 0.3s; }
         .btn:hover { background: #ff5722; }
+
+        h2 { font-size: 2rem; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 2px; color: #fff; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .card { background: #1a1a1a; padding: 2rem; border-radius: 2px; }
+        .card h3 { margin-bottom: 1rem; color: #e65100; }
+
+        footer { padding: 3rem 5%; text-align: center; color: #666; font-size: 0.9rem; }
     </style>
 </head>
 <body>
-    <header>
-        <div class="logo">IRON & BLADE</div>
-        <nav>
-            <a href="#services">Услуги</a>
-            <a href="#about">О нас</a>
-            <a href="#contacts">Контакты</a>
-        </nav>
-    </header>
-    <section class="hero">
-        <h1>Классический стиль</h1>
-        <p>Стрижка, бритье, атмосфера</p>
-        <br>
-        <a href="#booking" class="btn">Записаться</a>
-    </section>
-</body>
-</html>
-<p>+7 (343) 000-00-00</p>
+
+<header>
+    <div class="logo">IRON & BLADE</div>
+    <nav>
+        <a href="#services">Услуги</a>
+        <a href="#about">О нас</a>
+        <a href="#booking">Записаться</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Классический стиль</h1>
+    <p>Стрижка, бритье, атмосфера</p>
+    <a href="#booking" class="btn">Записаться</a>
+</section>
+
+<section id="services">
+    <h2>Услуги и цены</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Мужская стрижка</h3>
+            <p>Индивидуальный подбор формы, мытье головы и укладка профессиональными средствами.</p>
+        </div>
+        <div class="card">
+            <h3>Опасное бритье</h3>
+            <p>Классическое бритье опасной бритвой с использованием горячих и холодных компрессов.</p>
+        </div>
+        <div class="card">
+            <h3>Стрижка бороды</h3>
+            <p>Придание формы, коррекция контуров и уход за бородой.</p>
         </div>
     </div>
 </section>
 
-<footer>
-    <p>&copy; 2026 IRON & BLADE. Все права защищены.</p>
-</footer>
+<section id="about">
+    <h2>О нас</h2>
+    <p style="max-width: 600px; font-size: 1.1rem; color: #aaa;">
+        IRON & BLADE — это не просто парикмахерская, это закрытое пространство для мужчин, которые ценят качество, традиции и внимание к деталям. Мы объединили классические техники барберинга и современный сервис.
+    </p>
+</section>
 
-</body>
-</html>
+<section id="booking">
+    <h2>Онлайн-запись</h2>
+    <p>Выбери удобное время и мастера</p>
+    <a href="#" class="btn" style="align-self: flex-start;">Открыть календарь записи</a>
+</section>
+
+<section id="contacts">
+    <h2>Контакты</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Адрес</h3>
+            <p>г. Екатеринбург, ул. Ленина, 45</p>
+        </div>
+        <div class="card">
+            <h3>Время работы</h3>
+            <p>Ежедневно с 10:00 до 21:00</p>
+        </div>
+        <div class="card">
+            <h3>Телефон</h3>
